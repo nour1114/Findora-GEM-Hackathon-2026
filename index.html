@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Child Safety Experience – Prototype</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f4ef;--card:#fff;--tx:#1d1d1f;--mu:#6b6b70;--ac:#e8590c;--ac2:#0b7285;--bd:#e2ded4;--ok:#2b8a3e;--bad:#c92a2a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16171a;--card:#212226;--tx:#f1f1f3;--mu:#a0a0a8;--bd:#33343a;--ac:#ff8a4c;--ac2:#3bc9db}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16171a;--card:#212226;--tx:#f1f1f3;--mu:#a0a0a8;--bd:#33343a;--ac:#ff8a4c;--ac2:#3bc9db}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header{padding:18px 16px 8px;max-width:900px;margin:auto}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 4px}
+.sub{color:var(--mu);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:900px;margin:auto}
+nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:20px;font-size:13px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:900px;margin:auto;padding:8px 16px 40px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+input,textarea,select{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{border:0;background:var(--ac);color:#fff;padding:10px 16px;border-radius:10px;font:inherit;cursor:pointer;margin-top:10px}
+.btn.alt{background:var(--ac2)}.btn.red{background:var(--bad)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.photo{width:84px;height:84px;border-radius:10px;background:var(--bg);border:1px dashed var(--bd);object-fit:cover}
+.band{display:flex;align-items:center;gap:12px;border:2px solid var(--ac);border-radius:50px;padding:10px 18px;background:var(--card);max-width:420px}
+.band .t{font-weight:700;font-size:13px}
+.sp{width:46px;height:46px;flex:none}
+.alert{border-inline-start:5px solid var(--bad)}
+.alert.done{border-color:var(--ok);opacity:.7}
+.poster{border:3px solid var(--ac);border-radius:14px;padding:16px;text-align:center;background:var(--card)}
+.poster .big{font-size:22px;font-weight:800}
+.sticker{border:2px dashed var(--ac2);border-radius:10px;padding:10px;font-size:13px}
+ol,ul{margin:6px 0;padding-inline-start:20px}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);color:var(--mu)}
+.empty{color:var(--mu);font-size:14px}
+</style></head><body>
+<header><h1>Child Safety Experience</h1><div class="sub">Prototype · From the passports entrance to the Safe Points</div></header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s0"><div class="card">
+<h2>1 · Parents' Line – Registration Point</h2>
+<div class="sub">A staff member takes the child's data, the child's photo, medical conditions, distinguishing marks, and the parents' photo. All of it is stored behind the QR on the child's wristband.</div>
+<div class="row">
+<div><label>Child name</label><input id="cn">
+<label>Child photo</label><input type="file" id="cp" accept="image/*">
+<label>Medical conditions</label><textarea id="cm" rows="2"></textarea>
+<label>Distinguishing marks</label><textarea id="cd" rows="2"></textarea></div>
+<div><label>Parent name</label><input id="pn">
+<label>Parents' photo</label><input type="file" id="pp" accept="image/*">
+<div style="display:flex;gap:10px;margin-top:12px"><img id="cpv" class="photo" alt=""><img id="ppv" class="photo" alt=""></div></div>
+</div>
+<button class="btn" id="reg">Register &amp; generate wristband</button>
+</div>
+<div id="out"></div></section>
+
+<section id="s1"><div class="card">
+<h2>2 · Wristband &amp; QR Scan</h2>
+<div class="sub">The wristband carries a QR, a label saying what it is, and the Safe Point drawing. Scanning the QR sends a notification with the child's location.</div>
+<div id="bands"></div>
+<h3>Simulate a scan</h3>
+<div class="row"><div><label>Child</label><select id="scc"></select></div>
+<div><label>Scanned at</label><select id="scl"><option>Location A</option><option>Location B</option><option>Location C</option><option>Safe Point 1</option><option>Safe Point 2</option></select></div></div>
+<button class="btn alt" id="scan">Scan QR</button>
+</div></section>
+
+<section id="s2"><div class="card"><h2>3 · Awareness Guide – Parents &amp; Child</h2>
+<div class="sub">What to do if something happens, where to go, and who to contact.</div>
+<div class="row"><div><h3>Parents</h3><ol><li>Stay where you are and stay calm.</li><li>Call the hotline on the nearest sign or sticker, or scan its QR.</li><li>Go to the nearest Safe Point.</li><li>Tell the staff member the child's name; they find the profile in the system.</li></ol></div>
+<div><h3>Child</h3><ol><li>Stop. Don't keep walking around.</li><li>Look for the Safe Point drawing – the same one that is on your wristband.</li><li>Go to it, or ask a staff member.</li><li>Show your wristband.</li></ol></div></div></div></section>
+
+<section id="s3"><div class="card"><h2>4 · Staff Guide – All Staff</h2>
+<div class="sub">So every employee knows how to deal with this problem.</div>
+<ol><li>Scan the wristband QR to open the child's profile.</li><li>Check the photo, medical conditions and distinguishing marks.</li><li>Report in the staff system so everyone is notified.</li><li>Take the child to the nearest Safe Point, or direct the parent there.</li><li>Match the child with the parents' photo and mark the case as resolved.</li></ol></div></section>
+
+<section id="s4"><h2>5 · Signs &amp; Stickers in Crowded Places</h2>
+<div class="card"><div class="poster"><div class="big">Do you know where is your children now?</div></div></div>
+<div class="card"><div class="sticker"><b>Stuck-on paper (like the ones in the museum)</b>
+<ul><li>Instructions</li><li>QR code</li><li>Hotline that reaches the Safe Point</li></ul>
+<div style="display:flex;gap:14px;align-items:center;margin-top:8px"><div id="qr1"></div><div><b>Hotline:</b> ________<br><span class="sub">connects to the Safe Point</span></div></div></div></div></section>
+
+<section id="s5"><div class="card"><h2>6 · Safe Points</h2>
+<div class="sub">Several Safe Points where a child can go. Each carries the same drawing as the sticker the child gets at the start.</div>
+<div class="row" id="sps"></div></div></section>
+
+<section id="s6"><div class="card"><h2>7 · Staff System</h2>
+<div class="sub">One system connected to everyone working there. Staff log in and report.</div>
+<h3>Report</h3>
+<div class="row"><div><label>Child</label><select id="rc"></select></div>
+<div><label>Location</label><select id="rl"><option>Location A</option><option>Location B</option><option>Location C</option><option>Safe Point 1</option><option>Safe Point 2</option></select></div></div>
+<label>Note</label><input id="rn"><button class="btn red" id="rep">Send report to all staff</button></div>
+<h3>Notifications</h3><div id="al"><div class="empty">No notifications yet.</div></div></section>
+</main>
+<script>
+const SP='<svg class="sp" viewBox="0 0 48 48" aria-label="Safe Point drawing"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3" style="color:var(--ac)"/><path d="M24 9l4.5 9.5 10.5 1.3-7.7 7.2 2 10.4L24 32l-9.3 5.4 2-10.4L9 19.8l10.5-1.3z" fill="currentColor" style="color:var(--ac)"/></svg>';
+const tabs=['Registration','Wristband & QR','Parent & Child Guide','Staff Guide','Signs & Stickers','Safe Points','Staff System'];
+const kids=[],alerts=[];let seq=1;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nav=$('nav');
+tabs.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(i);nav.appendChild(b)});
+function show(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i===j));[...nav.children].forEach((b,j)=>b.classList.toggle('on',i===j))}
+function qr(seed,n=21,px=4){let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;let r='';
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<7&&y<7)||(x>n-8&&y<7)||(x<7&&y>n-8);let on;
+if(f){const a=x<7?x:x-(n-7),b=y<7?y:y-(n-7);on=a==0||a==6||b==0||b==6||(a>1&&a<5&&b>1&&b<5)}else{h=(h*1103515245+12345)>>>0;on=(h>>16)&1}
+if(on)r+=`<rect x="${x*px}" y="${y*px}" width="${px}" height="${px}"/>`}
+return `<svg width="${n*px}" height="${n*px}" viewBox="0 0 ${n*px} ${n*px}" fill="currentColor" style="color:var(--tx)">${r}</svg>`}
+function band(k){return `<div class="band">${qr(k.id,21,3)}<div><div class="t">CHILD ID WRISTBAND</div><div class="sub">${esc(k.name)} · ${k.id}</div></div>${SP}</div>`}
+function prev(inp,img){inp.onchange=()=>{const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>img.src=r.result;r.readAsDataURL(f)}}
+prev($('cp'),$('cpv'));prev($('pp'),$('ppv'));
+$('reg').onclick=()=>{const name=$('cn').value.trim();if(!name){$('cn').focus();return}
+const k={id:'C-'+String(seq++).padStart(4,'0'),name,med:$('cm').value,mark:$('cd').value,parent:$('pn').value,cph:$('cpv').src||'',pph:$('ppv').src||''};
+kids.push(k);refresh();
+$('out').innerHTML=`<div class="card"><h3>Registered</h3>${band(k)}<h3>Sticker for the child</h3><div class="sticker" style="display:inline-flex;align-items:center;gap:10px">${SP}<span>Safe Point drawing</span></div></div>`;
+['cn','cm','cd','pn'].forEach(i=>$(i).value='')};
+function refresh(){const o=kids.map(k=>`<option value="${k.id}">${esc(k.name)} (${k.id})</option>`).join('');
+['scc','rc'].forEach(i=>$(i).innerHTML=o);
+$('bands').innerHTML=kids.length?kids.map(k=>`<div style="margin-bottom:8px">${band(k)}</div>`).join(''):'<div class="empty">No wristbands yet. Register a child first.</div>'}
+function addAlert(kid,loc,type,note){alerts.unshift({kid,loc,type,note,t:new Date().toLocaleTimeString(),done:false});drawAl()}
+function drawAl(){const el=$('al');if(!alerts.length){el.innerHTML='<div class="empty">No notifications yet.</div>';return}
+el.innerHTML=alerts.map((a,i)=>{const k=a.kid;return `<div class="card alert ${a.done?'done':''}"><span class="tag">${a.type}</span> <span class="tag">${a.t}</span>
+<h3>${esc(k.name)} · ${k.id}</h3><div><b>Location:</b> ${esc(a.loc)}</div>${a.note?`<div><b>Note:</b> ${esc(a.note)}</div>`:''}
+<div><b>Medical:</b> ${esc(k.med)||'—'} · <b>Marks:</b> ${esc(k.mark)||'—'} · <b>Parent:</b> ${esc(k.parent)||'—'}</div>
+<div style="display:flex;gap:8px;margin:6px 0">${k.cph?`<img class="photo" src="${k.cph}" alt="">`:''}${k.pph?`<img class="photo" src="${k.pph}" alt="">`:''}</div>
+${a.done?'<b style="color:var(--ok)">Resolved</b>':`<button class="btn alt" onclick="alerts[${i}].done=true;drawAl()">Mark resolved</button>`}</div>`}).join('')}
+$('scan').onclick=()=>{const k=kids.find(x=>x.id===$('scc').value);if(!k){alert('Register a child first.');return}addAlert(k,$('scl').value,'QR scan','');show(6)};
+$('rep').onclick=()=>{const k=kids.find(x=>x.id===$('rc').value);if(!k){alert('Register a child first.');return}addAlert(k,$('rl').value,'Staff report',$('rn').value);$('rn').value=''};
+$('qr1').innerHTML=qr('poster',21,4);
+$('sps').innerHTML=[1,2,3].map(n=>`<div class="sticker" style="display:flex;gap:10px;align-items:center">${SP}<b>Safe Point ${n}</b></div>`).join('');
+refresh();show(0);
+</script></body></html>
